@@ -1,0 +1,12 @@
+{
+  "name": "deadletter-agent",
+  "version": "1.0.0",
+  "description": "An event-triggered automation agent that survives duplicates, outages and crashes.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node serve.mjs",
+    "server": "node server.mjs",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadletter: automation that survives failure</title>
+<meta name="description" content="An event-triggered automation agent you can break on purpose. Watch it verify, de-duplicate, decide, retry and recover without doing anything twice.">
+<meta name="theme-color" content="#173f8f">
+<meta property="og:title" content="Deadletter: automation that survives failure">
+<meta property="og:description" content="Break the services, forge a webhook, crash the worker. Nothing is lost and nothing happens twice.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#detail">Skip to the selected event</a>
+<header class="top">
+  <h1><img src="icon.svg" width="30" height="30" alt="">Deadletter</h1>
+  <p>An automation agent that handles webhooks. Break its services, crash it, and check that nothing gets lost or done twice.</p>
+  <div class="controls">
+    <div class="speed" role="group" aria-label="Speed">
+      <button type="button" data-speed="0">Pause</button><button type="button" data-speed="1">Normal</button><button type="button" data-speed="6">Fast</button>
+    </div>
+    <button id="crash" class="red" type="button">Crash the worker</button>
+  </div>
+</header>
+
+<section class="board" aria-label="Events by stage">
+  <div class="lanes" id="lanes"></div>
+  <dl class="tally" id="tally"></dl>
+</section>
+
+<main>
+  <section class="send" aria-labelledby="send-title">
+    <h2 id="send-title">Send an event</h2>
+    <form id="form">
+      <label for="type">Event</label>
+      <select id="type">
+        <option value="ticket.opened">Support ticket opened</option>
+        <option value="order.paid">Order paid</option>
+        <option value="payment.failed">Payment failed</option>
+        <option value="subscription.renewed">Subscription renewed (nothing handles this)</option>
+      </select>
+      <div id="ticket-fields">
+        <label for="message">Customer’s message</label>
+        <textarea id="message" rows="3" maxlength="400"></textarea>
+        <label for="amount">Amount paid, in rupees</label>
+        <input id="amount" inputmode="numeric" maxlength="8" autocomplete="off">
+      </div>
+      <p class="error" id="form-error" role="alert"></p>
+      <button class="main" type="submit">Send event</button>
+      <div class="more">
+        <button type="button" id="twice">Send it three times</button>
+        <button type="button" id="forge">Forge the signature</button>
+        <button type="button" id="burst">Send 20 at once</button>
+      </div>
+      <label class="check"><input type="checkbox" id="traffic" checked> Keep sample events coming</label>
+      <p id="reply" role="status"></p>
+    </form>
+  </section>
+
+  <section class="services" aria-labelledby="services-title">
+    <h2 id="services-title">Services</h2>
+    <p class="sub">These are practice services inside this page. Change one to see how the agent copes.</p>
+    <div id="services"></div>
+    <div class="more"><button type="button" id="fix">Repair everything</button><button type="button" id="replay-all">Resend all dead letters</button></div>
+  </section>
+
+  <section class="detail" id="detail" tabindex="-1" aria-label="Selected event"></section>
+</main>
+
+<footer>
+  <p>The engine, signatures, retries and text classifier are real code running in this page. The customers and services are made up. The same engine also runs as a small webhook server.</p>
+  <p><a href="https://github.com/kaz004/deadletter-agent">Source code</a> <button type="button" id="reset">Start over</button></p>
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
